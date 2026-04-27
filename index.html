@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Happy Birthday 🎉</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      color: white;
+      overflow: hidden;
+      background: linear-gradient(270deg, #4facfe, #00f2fe);
+      background-size: 400% 400%;
+      animation: bgMove 10s infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% {background-position: left;}
+      100% {background-position: right;}
+    }
+
+    .page {
+      display: none;
+      padding-top: 80px;
+      animation: fade 0.8s;
+    }
+
+    .active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from {opacity: 0; transform: scale(0.95);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    input, button {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      background: white;
+      color: #007BFF;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    img {
+      width: 200px;
+      border-radius: 15px;
+      margin: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.08);
+    }
+
+    .spark {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    #bigMsg {
+      display: none;
+      font-size: 32px;
+      margin-top: 30px;
+      font-weight: bold;
+      animation: pop 0.8s ease;
+    }
+
+    @keyframes pop {
+      from {transform: scale(0.5); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      margin: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+
+<body onclick="launchFireworks(event)">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h2>Enter Password 🔐</h2>
+  <p style="font-size:14px;">Hint: last 4 digits of something special 😉</p>
+  <input type="password" id="pass" placeholder="Enter password">
+  <br>
+  <button onclick="checkPass()">Unlock 🎁</button>
+  <p id="wrong"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>🎂 Happy Birthday 🎉</h1>
+  <p>Click anywhere 😄</p>
+
+  <button onclick="revealMsg()">🎆 Surprise</button>
+
+  <div id="bigMsg">
+    🎉 HAPPY BIRTHDAY 🎉 <br>
+    Stay Happy Always 💙
+  </div>
+
+  <br><br>
+  <button onclick="nextPage()">Next ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <h2>✨ Memories ✨</h2>
+
+  <div class="card">
+    <p style="font-size:18px;">Some beautiful moments 💙</p>
+  </div>
+
+  <!-- Replace with real images -->
+  <img src="https://via.placeholder.com/200">
+  <img src="https://via.placeholder.com/200">
+  <img src="https://via.placeholder.com/200">
+
+  <div class="card">
+    <p>Hope this year brings you more smiles 😊</p>
+  </div>
+</div>
+
+<script>
+  function checkPass() {
+    let password = document.getElementById("pass").value;
+
+    if(password === "1234") {
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+    } else {
+      document.getElementById("wrong").innerText = "Wrong password 😅";
+    }
+  }
+
+  function nextPage() {
+    document.getElementById("page2").classList.remove("active");
+    document.getElementById("page3").classList.add("active");
+  }
+
+  function revealMsg() {
+    document.getElementById("bigMsg").style.display = "block";
+    launchFireworks();
+  }
+
+  function launchFireworks(e) {
+    let x = e ? e.clientX : window.innerWidth/2;
+    let y = e ? e.clientY : window.innerHeight/2;
+
+    for (let i = 0; i < 40; i++) {
+      let spark = document.createElement("div");
+      spark.classList.add("spark");
+      document.body.appendChild(spark);
+
+      spark.style.left = x + "px";
+      spark.style.top = y + "px";
+
+      let angle = Math.random() * 2 * Math.PI;
+      let distance = Math.random() * 150;
+
+      let moveX = Math.cos(angle) * distance;
+      let moveY = Math.sin(angle) * distance;
+
+      spark.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+
+      spark.animate([
+        { transform: "translate(0,0)", opacity: 1 },
+        { transform: `translate(${moveX}px, ${moveY}px)`, opacity: 0 }
+      ], {
+        duration: 800,
+        easing: "ease-out"
+      });
+
+      setTimeout(() => spark.remove(), 800);
+    }
+  }
+</script>
+
+</body>
+</html>
